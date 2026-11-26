@@ -35,12 +35,12 @@ CREAM_TXT = (250, 246, 232)
 REGION_COLORS = {
     "N. AMERICA": (23, 42, 74),
     "LATIN AMERICA": (196, 96, 24),
-    "EUROPE": (18, 110, 116),
+    "EUROPE": (124, 12, 188),
     "MIDDLE EAST": (128, 36, 52),
     "AFRICA": (168, 120, 20),
     "ASIA-PACIFIC": (32, 116, 58),
     "OCEANIA": (104, 62, 140),
-    "GLOBAL": (96, 92, 84),
+    "GLOBAL": (16, 40, 102),
 }
 BADGE_COLORS = {
     "CONFIRMED": GREEN,
@@ -173,28 +173,28 @@ def art_gulf(draw, x, y, w, h):
                   (x + w * 0.44, y + h * 0.62), (x + w * 0.5, y + h),
                   (x, y + h)], fill=SAND)
     draw.text((x + w * 0.74, y + 6), "IRAN", font=font("sans_b", 11), fill=INK_SOFT)
-    draw.text((x + 8, y + h * 0.66), "SAUDI ARABIA", font=font("sans_b", 10), fill=INK_SOFT)
+    draw.text((x + 8, y + h * 0.5), "SAUDI ARABIA", font=font("sans_b", 10), fill=INK_SOFT)
     draw.text((x + w * 0.46, y + h * 0.44), "PERSIAN GULF", font=font("sans_b", 9), fill=NAVY_D)
-    draw.text((x + w * 0.56, y + h * 0.6), "STRAIT OF HORMUZ", font=font("sans_b", 9), fill=NAVY_D)
+    draw.text((x + w * 0.56, y + h * 0.58), "STRAIT OF HORMUZ", font=font("sans_b", 9), fill=NAVY_D)
     # Ras Tanura refinery + burst
-    rx, ry = x + w * 0.33, y + h * 0.52
+    rx, ry = x + w * 0.33, y + h * 0.56
     for dx, th in ((0, 16), (9, 22), (18, 13)):
         draw.rectangle([rx + dx, ry - th, rx + dx + 6, ry], fill=INK)
-    draw.polygon([(rx + 12, ry - 30), (rx + 16, ry - 21), (rx + 25, ry - 25),
-                  (rx + 18, ry - 18), (rx + 22, ry - 10), (rx + 13, ry - 15),
-                  (rx + 9, ry - 8), (rx + 9, ry - 18), (rx + 2, ry - 22),
-                  (rx + 9, ry - 23)], fill=RED)
-    draw.text((rx - 4, ry - 46), "RAS TANURA", font=font("sans_b", 10), fill=RED)
-    draw.text((rx - 4, ry - 34), "Houthis say: drone strike", font=font("sans_b", 8), fill=INK)
+    draw.polygon([(rx + 12, ry - 24), (rx + 16, ry - 15), (rx + 25, ry - 19),
+                  (rx + 18, ry - 12), (rx + 22, ry - 4), (rx + 13, ry - 9),
+                  (rx + 9, ry - 2), (rx + 9, ry - 12), (rx + 2, ry - 16),
+                  (rx + 9, ry - 17)], fill=RED)
+    draw.text((rx - 4, ry - 44), "RAS TANURA", font=font("sans_b", 10), fill=RED)
+    draw.text((rx - 4, ry - 32), "Houthis say: drone strike", font=font("sans_b", 8), fill=INK)
     # tankers + mines
-    for tx, ty in ((x + w * 0.62, y + h * 0.72), (x + w * 0.8, y + h * 0.8)):
+    for tx, ty in ((x + w * 0.62, y + h * 0.78), (x + w * 0.8, y + h * 0.78)):
         draw.polygon([(tx, ty), (tx + 34, ty), (tx + 28, ty + 7), (tx + 5, ty + 7)], fill=INK)
         draw.rectangle([tx + 24, ty - 6, tx + 30, ty], fill=INK)
-    for mx, my in ((x + w * 0.58, y + h * 0.84), (x + w * 0.7, y + h * 0.88), (x + w * 0.9, y + h * 0.68)):
+    for mx, my in ((x + w * 0.54, y + h * 0.8), (x + w * 0.76, y + h * 0.78), (x + w * 0.94, y + h * 0.8)):
         draw.ellipse([mx - 4, my - 4, mx + 4, my + 4], fill=INK)
         for a in range(0, 360, 45):
             draw.line([mx, my, mx + 7 * math.cos(math.radians(a)), my + 7 * math.sin(math.radians(a))], fill=INK, width=1)
-    draw.text((x + w * 0.52, y + h * 0.9), "IRGC claims: tankers hit mines", font=font("sans_b", 8), fill=INK)
+    draw.text((x + w * 0.5, y + h * 0.9), "IRGC claims: tankers hit mines", font=font("sans_b", 7.5), fill=INK)
     pill(draw, x + 6, y + h - 24, "BRENT ~$95", font("sans_b", 12), NAVY_D)
 
 
@@ -227,11 +227,11 @@ def art_fbi_cia(draw, x, y, w, h):
     draw.text((mid + 36, y + 36), "\"more nuanced\"", font=font("sans_b", 9.5), fill=CREAM_TXT)
     draw.text((mid + 36, y + 48), "door left open", font=font("sans_b", 9.5), fill=CREAM_TXT)
     # silhouette + ?
-    cx, cy = mid, y + h * 0.42
+    cx, cy = mid, y + h * 0.37
     draw.ellipse([cx - 13, cy - 17, cx + 13, cy + 9], fill=(16, 16, 18))
     draw.polygon([(cx - 21, cy + 22), (cx - 9, cy + 7), (cx + 9, cy + 7), (cx + 21, cy + 22)], fill=(16, 16, 18))
     centered(draw, cx, cy - 13, "?", font("serif_b", 18), (250, 210, 90))
-    centered(draw, cx, cy + 26, "ALICE HUANG", font("sans_b", 9.5), WHITE)
+    centered(draw, cx, cy + 24, "ALICE HUANG", font("sans_b", 8.5), WHITE)
     draw.rectangle([x, y + h - 18, x + w, y + h], fill=(14, 14, 16))
     centered(draw, x + w / 2, y + h - 13.5, "Rubio memo: MSS may have recruited her (per NYT)", font("sans_b", 8), (250, 210, 90))
 
@@ -246,14 +246,14 @@ def art_markets(draw, x, y, w, h):
               ("S&P −0.25%", RED, [0.3, 0.44, 0.52, 0.6]),
               ("Nasdaq −0.62%", (200, 90, 60), [0.34, 0.5, 0.58, 0.68])]
     for name, col, pts in series:
-        px = [x + 8 + i * (w - 86) / 3 for i in range(4)]
+        px = [x + 8 + i * (w - 96) / 3 for i in range(4)]
         py = [y + 6 + p * (h - 16) for p in pts]
         draw.line(list(zip(px, py)), fill=col, width=2)
-    ly = y + 3
+    ly = y + 2
     for name, col, _ in series:
-        draw.line([x + w - 58, ly + 3.5, x + w - 50, ly + 3.5], fill=col, width=2)
-        draw.text((x + w - 48, ly), name, font=font("sans_b", 6), fill=INK)
-        ly += 8
+        draw.line([x + w - 80, ly + 2.5, x + w - 72, ly + 2.5], fill=col, width=2)
+        draw.text((x + w - 70, ly), name, font=font("sans_b", 5.5), fill=INK)
+        ly += 6.6
     pill(draw, x + 6, y + h - 20, "BTC > $61,000", font("sans_b", 8), NAVY_D, h=14)
 
 
@@ -288,28 +288,28 @@ def art_mine(draw, x, y, w, h):
 def art_macy(draw, x, y, w, h):
     draw.rectangle([x, y, x + w, y + h], fill=(208, 224, 238))
     # balloon
-    bx, by = x + w * 0.3, y + h * 0.38
+    bx, by = x + w * 0.3, y + h * 0.4
     draw.ellipse([bx - 24, by - 14, bx + 24, by + 14], fill=RED)
     draw.polygon([(bx - 5, by + 12), (bx + 5, by + 12), (bx, by + 20)], fill=RED)
     centered(draw, bx, by - 6, "100th", font("sans_b", 11), WHITE)
     # wind swirls
-    for wy in (0.3, 0.55, 0.78):
-        draw.arc([x + w * 0.56, y + h * wy - 7, x + w * 0.84, y + h * wy + 7], 300, 160, fill=NAVY, width=2)
-        draw.line([x + w * 0.58, y + h * wy, x + w * 0.76, y + h * wy], fill=NAVY, width=2)
-    draw.text((x + w * 0.52, y + 3), "50–60 mph gusts", font=font("sans_b", 8.5), fill=NAVY_D)
-    draw.text((x + 6, y + h - 13), "first postponement ever → Sat Nov 28", font=font("sans_b", 8), fill=INK)
+    for wy in (0.42, 0.58):
+        draw.arc([x + w * 0.58, y + h * wy - 3.5, x + w * 0.86, y + h * wy + 3.5], 300, 160, fill=NAVY, width=2)
+        draw.line([x + w * 0.6, y + h * wy, x + w * 0.8, y + h * wy], fill=NAVY, width=2)
+    draw.text((x + w * 0.52, y + 2), "50–60 mph gusts", font=font("sans_b", 8.5), fill=NAVY_D)
+    draw.text((x + 6, y + h - 11), "first postponement ever → Sat Nov 28", font=font("sans_b", 8), fill=INK)
 
 
 def art_eu(draw, x, y, w, h):
     draw.rectangle([x, y, x + w, y + h], fill=(24, 48, 120))
-    cx, cy, r = x + 34, y + h / 2, 22
+    cx, cy, r = x + 34, y + h / 2, 16
     for i in range(12):
         a = math.radians(i * 30 - 90)
         sx, sy = cx + r * math.cos(a), cy + r * math.sin(a)
         draw.ellipse([sx - 3, sy - 3, sx + 3, sy + 3], fill=(250, 210, 70))
-    draw.text((x + 68, y + 5), "€1.6tn budget", font=font("sans_b", 10.5), fill=WHITE)
-    draw.text((x + 68, y + 19), "€45bn Ukraine loan", font=font("sans_b", 10.5), fill=(250, 210, 70))
-    draw.text((x + 68, y + 32), "27 leaders · Brussels", font=font("sans_b", 8), fill=CREAM_TXT)
+    draw.text((x + 68, y + 3), "€1.6tn budget", font=font("sans_b", 10.5), fill=WHITE)
+    draw.text((x + 68, y + 15), "€45bn Ukraine loan", font=font("sans_b", 10.5), fill=(250, 210, 70))
+    draw.text((x + 68, y + 26.5), "27 leaders · Brussels", font=font("sans_b", 8), fill=CREAM_TXT)
 
 
 def art_wangfuk(draw, x, y, w, h):
@@ -335,20 +335,20 @@ def art_kim(draw, x, y, w, h):
     draw.polygon([(mx + 4, my - 23), (mx + 10, my - 35), (mx + 16, my - 23)], fill=RED)
     draw.polygon([(mx, my), (mx - 6, my + 1), (mx + 2, my - 7)], fill=(150, 154, 160))
     draw.polygon([(mx + 20, my), (mx + 26, my + 1), (mx + 18, my - 7)], fill=(150, 154, 160))
-    draw.text((x + 54, y + 5), "\"absolutely", font=font("sans_b", 10.5), fill=WHITE)
-    draw.text((x + 54, y + 18), "inviolable\"", font=font("sans_b", 10.5), fill=(250, 210, 70))
-    draw.text((x + 54, y + 31), "— KCNA report", font=font("sans_b", 7.5), fill=CREAM_TXT)
+    draw.text((x + 54, y + 4), "\"absolutely", font=font("sans_b", 10.5), fill=WHITE)
+    draw.text((x + 54, y + 16), "inviolable\"", font=font("sans_b", 10.5), fill=(250, 210, 70))
+    draw.text((x + 54, y + 27), "— KCNA report", font=font("sans_b", 7.5), fill=CREAM_TXT)
 
 
 def art_bok(draw, x, y, w, h):
     draw.rectangle([x, y, x + w, y + h], fill=(240, 236, 224))
     draw.text((x + 9, y + 2), "3.25%", font=font("serif_b", 21), fill=NAVY_D)
-    draw.polygon([(x + 84, y + 22), (x + 97, y + 6), (x + 110, y + 22), (x + 102, y + 22),
-                  (x + 102, y + 30), (x + 92, y + 30), (x + 92, y + 22)], fill=GREEN)
+    draw.polygon([(x + 84, y + 20), (x + 97, y + 5), (x + 110, y + 20), (x + 102, y + 20),
+                  (x + 102, y + 24), (x + 92, y + 24), (x + 92, y + 20)], fill=GREEN)
     # chip
-    draw.rectangle([x + w - 36, y + 6, x + w - 10, y + 30], fill=INK)
-    draw.rectangle([x + w - 30, y + 12, x + w - 16, y + 24], fill=(90, 200, 140))
-    draw.text((x + 9, y + h - 12), "3rd hike since July · AI-chip boom", font=font("sans_b", 8), fill=INK)
+    draw.rectangle([x + w - 36, y + 3, x + w - 10, y + 22], fill=INK)
+    draw.rectangle([x + w - 30, y + 8, x + w - 16, y + 17], fill=(90, 200, 140))
+    draw.text((x + 9, y + h - 11), "3rd hike since July · AI-chip boom", font=font("sans_b", 8), fill=INK)
 
 
 def art_nvidia(draw, x, y, w, h):
@@ -361,9 +361,9 @@ def art_nvidia(draw, x, y, w, h):
     cx, cy, r = x + 38, y + h / 2, 15
     draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=RED, width=3)
     draw.line([cx - r * 0.7, cy + r * 0.7, cx + r * 0.7, cy - r * 0.7], fill=RED, width=3)
-    draw.text((x + 70, y + 5), "shipments halted:", font=font("sans_b", 9), fill=WHITE)
-    draw.text((x + 70, y + 18), "MY · SG · TH · ID", font=font("sans_b", 10.5), fill=(250, 210, 70))
-    draw.text((x + 70, y + 31), "FT reports", font=font("sans_b", 8), fill=CREAM_TXT)
+    draw.text((x + 70, y + 4), "shipments halted:", font=font("sans_b", 9), fill=WHITE)
+    draw.text((x + 70, y + 16), "MY · SG · TH · ID", font=font("sans_b", 10.5), fill=(250, 210, 70))
+    draw.text((x + 70, y + 26.5), "FT reports", font=font("sans_b", 8), fill=CREAM_TXT)
 
 
 def art_spacex(draw, x, y, w, h):
@@ -371,11 +371,17 @@ def art_spacex(draw, x, y, w, h):
     # earth arc
     draw.ellipse([x - w * 0.3, y + h * 0.55, x + w * 1.3, y + h * 2.2], fill=(40, 90, 160))
     rng = random.Random(26)
-    for _ in range(46):
+    placed = 0
+    while placed < 46:
         sx = x + rng.uniform(6, w - 6)
         sy = y + rng.uniform(4, h * 0.5)
+        # keep stars out of the two text lines' bounding boxes
+        if (x + 4 <= sx <= x + 98 and y + 3 <= sy <= y + 19) or \
+           (x + 4 <= sx <= x + 138 and y + 19 <= sy <= y + 32):
+            continue
         draw.ellipse([sx - 1.6, sy - 1.6, sx + 1.6, sy + 1.6], fill=WHITE)
-    draw.text((x + 8, y + 5), "1,000,000 satellites", font=font("sans_b", 11), fill=WHITE)
+        placed += 1
+    draw.text((x + 8, y + 5), "1M satellites", font=font("sans_b", 11), fill=WHITE)
     draw.text((x + 8, y + 21), "500–1,002 km · by 2040", font=font("sans_b", 8.5), fill=(170, 205, 245))
 
 
@@ -439,24 +445,21 @@ CONTINENTS = [
 
 # story number -> (lon, lat, dx_px, dy_px)  dx/dy = label offset for clusters
 PINS = {
-    1: (53.5, 26.8, 0, 0), 2: (-77.0, 38.9, 0, 0), 3: (-77.0, 38.9, 11, -9),
-    4: (139.7, 35.7, 10, -4), 5: (31.2, 30.0, -8, 7), 6: (106.8, -6.6, 0, 0),
-    7: (-74.0, 40.7, 0, 0), 8: (4.35, 50.85, 9, 6), 9: (114.2, 22.3, 0, 0),
-    10: (127.0, 40.0, 6, -9), 11: (127.0, 37.5, 0, 0), 12: (103.8, 1.35, 7, 8),
-    13: (-77.0, 38.9, 11, 9), 14: (-80.2, 25.8, 0, 0), 15: (-77.0, 38.9, -11, 9),
-    16: (-0.1, 51.5, -9, -7), 17: (-77.0, 38.9, -11, -9), 18: (90.4, 23.8, 0, 0),
-    19: (34.3, 31.4, 8, -8), 20: (-75.2, 39.95, 9, 8), 21: (-118.3, 34.0, 0, 0),
-    22: (96.2, 19.8, 0, 0), 23: (77.2, 28.6, 0, 0), 24: (135.8, 35.0, -8, 8),
-    25: (77.2, 28.6, 10, 7), 26: (116.4, 39.9, 0, 0), 27: (101.7, 3.1, -8, -8),
-    28: (127.0, 37.5, 10, 7), 29: (34.3, 10.6, 0, 0), 30: (148.0, -40.0, 0, 0),
-    31: (30.2, 1.6, 0, 0), 32: (-122.5, 37.6, -8, -7), 33: (13.4, 52.5, 0, 0),
-    34: (-98.0, 39.5, 0, 0), 35: (55.3, 25.2, 9, 8), 36: (-4.0, 57.5, 0, 0),
-    37: (121.0, 14.6, 0, 0), 38: (-58.4, -34.6, 0, 0),
+    1: (53.5, 26.8, -1, -2), 2: (-77.0, 38.9, -2, 3), 3: (-77.0, 38.9, 33, -17), 4: (139.7, 35.7, 20, 3),
+    5: (31.2, 30.0, -4, 3), 6: (106.8, -6.6, -1, 16), 7: (-74.0, 40.7, 7, -15), 8: (4.35, 50.85, 2, 17),
+    9: (114.2, 22.3, -1, 3), 10: (127.0, 40.0, -4, -22), 11: (127.0, 37.5, -7, -2), 12: (103.8, 1.35, 6, 2),
+    13: (-77.0, 38.9, 10, 23), 14: (-80.2, 25.8, -7, 20), 15: (-77.0, 38.9, -22, 15), 16: (-0.1, 51.5, -17, 18),
+    17: (-77.0, 38.9, -14, -17), 18: (90.4, 23.8, 6, -10), 19: (34.3, 31.4, 4, -15), 20: (-75.2, 39.95, 20, 4),
+    21: (-118.3, 34.0, -3, 9), 22: (96.2, 19.8, -4, 9), 23: (77.2, 28.6, 1, -19), 24: (135.8, 35.0, 2, 10),
+    25: (77.2, 28.6, -3, 4), 26: (116.4, 39.9, -15, -14), 27: (101.7, 3.1, -13, 12), 28: (127.0, 37.5, 14, -10),
+    29: (34.3, 10.6, 3, 1), 30: (148.0, -40.0, 0, 0), 31: (30.2, 1.6, -7, 9), 32: (-122.5, 37.6, -10, -7),
+    33: (13.4, 52.5, 5, -1), 34: (-98.0, 39.5, -12, -5), 35: (55.3, 25.2, 5, 18), 36: (-4.0, 57.5, -1, 4),
+    37: (121.0, 14.6, 10, 9), 38: (-58.4, -34.6, 0, 0),
 }
 
 
 def draw_map(draw, x, y, w, h):
-    draw.rectangle([x, y, x + w, y + h], fill=(222, 234, 240), outline=RULE, width=1)
+    draw.rectangle([x, y, x + w, y + h], fill=(227, 238, 244), outline=RULE, width=1)
     lon0, lon1, lat1, lat0 = -180, 180, 76, -56
 
     def proj(lon, lat):
@@ -464,20 +467,28 @@ def draw_map(draw, x, y, w, h):
                 y + (lat1 - lat) / (lat1 - lat0) * h)
 
     for poly in CONTINENTS:
-        draw.polygon([proj(lon, lat) for lon, lat in poly], fill=(196, 188, 152), outline=(150, 142, 110))
+        draw.polygon([proj(lon, lat) for lon, lat in poly], fill=(206, 198, 164), outline=(146, 138, 106))
     # graticule labels
     draw.text((x + 4, y + 3), "WORLD MAP — pins 1–38 mark every story", font=font("sans_b", 8), fill=NAVY_D)
-    fpin = font("sans_b", 7)
+    fpin = font("sans_b", 8)
+    r = 10
+    # pass 1: leader lines + true-location dots (under the pins)
     for n, (lon, lat, dx, dy) in PINS.items():
         px, py = proj(lon, lat)
         lx, ly = px + dx, py + dy
         if dx or dy:
             draw.line([px, py, lx, ly], fill=RED, width=1)
-            draw.ellipse([px - 1.5, py - 1.5, px + 1.5, py + 1.5], fill=RED)
-        r = 6
-        draw.ellipse([lx - r, ly - r, lx + r, ly + r], fill=RED, outline=WHITE, width=1)
+            draw.ellipse([px - 2, py - 2, px + 2, py + 2], fill=RED)
+    # pass 2: pins with white halo + bold number, centered
+    for n, (lon, lat, dx, dy) in PINS.items():
+        px, py = proj(lon, lat)
+        lx, ly = px + dx, py + dy
+        draw.ellipse([lx - r - 2, ly - r - 2, lx + r + 2, ly + r + 2], fill=WHITE)
+        draw.ellipse([lx - r, ly - r, lx + r, ly + r], fill=RED, outline=WHITE, width=2)
         s = str(n)
-        draw.text((lx - text_w(draw, s, fpin) / 2, ly - 4), s, font=fpin, fill=WHITE)
+        bb = draw.textbbox((0, 0), s, font=fpin)
+        draw.text((lx - (bb[2] - bb[0]) / 2 - bb[0], ly - (bb[3] - bb[1]) / 2 - bb[1]),
+                  s, font=fpin, fill=WHITE)
 
 
 # ---------------------------------------------------------------- content
@@ -545,7 +556,7 @@ MEDIUMS = [
          src="Singapore · FT via Reuters 26 Nov"),
     dict(n=13, region="N. AMERICA", badge="OFFICIAL", art=art_spacex,
          head="FCC authorizes SpaceX's 1 million orbital data centers",
-         body="The FCC (announced Wed 25 Nov) authorizes SpaceX to deploy 1,000,000 satellites at 500–1,002 km — first by Nov 25, 2033, half by 2038, all by 2040 — drawing skepticism in reaction pieces Thu 26 Nov.",
+         body="The FCC (announced Wed 25 Nov) authorizes SpaceX to deploy 1M satellites at 500–1,002 km — first by Nov 25, 2033, half by 2038, all by 2040 — drawing skepticism in reaction pieces Thu 26 Nov.",
          src="Washington · FCC via Reuters 25 Nov; Spaceflight Now 26 Nov"),
 ]
 
@@ -582,7 +593,7 @@ STATS = [
     ("31", "dead in Cairo tanker fire"),
     ("14", "US tariff partners"),
     ("100", "years of Macy's parade"),
-    ("1,000,000", "SpaceX satellites authorized"),
+    ("1M", "SpaceX satellites authorized"),
     ("13,000", "hectares burned, Flinders Island"),
     ("3.25%", "Bank of Korea policy rate"),
 ]
@@ -600,7 +611,7 @@ def render():
     x1 = W - MARGIN
 
     # ---- masthead
-    y = 12
+    y = 10
     d.line([x0, y, x1, y], fill=INK, width=2)
     y += 5
     d.text((x0, y), "THE WORLD LEDGER", font=font("serif_b", 20), fill=INK)
@@ -608,13 +619,13 @@ def render():
     d.text((x1 - text_w(d, tag, font("serif_i", 12)), y + 5), tag, font=font("serif_i", 12), fill=INK_SOFT)
     y += 27
     centered(d, W / 2, y, "THURSDAY 26 NOVEMBER 2026", font("serif_b", 44), INK)
-    y += 51
+    y += 47
     centered(d, W / 2, y, "Gulf oil shock lifts Brent to ~$95  ·  US proposes tariffs on 14 partners  ·  FBI and CIA split over a spy claim",
              font("serif_i", 12.5), INK_SOFT)
-    y += 19
+    y += 17
     d.line([x0, y, x1, y], fill=INK, width=3)
     d.line([x0, y + 4, x1, y + 4], fill=INK, width=1)
-    y += 9
+    y += 7
 
     # ---- region bar
     min_w = 58
@@ -629,10 +640,10 @@ def render():
         f = fit_font(d, lab, "sans_b", 8.5, bw - 8)
         centered(d, bx + (bw - 2) / 2, y + 2.5, lab, f, WHITE)
         bx += bw
-    y += 19
+    y += 17
 
     # ---- stat band
-    d.rectangle([x0, y, x1, y + 38], fill=NAVY_D)
+    d.rectangle([x0, y, x1, y + 36], fill=NAVY_D)
     cell_w = CW / 6
     for i, (num, lab) in enumerate(STATS):
         cx = x0 + i * cell_w + cell_w / 2
@@ -640,14 +651,14 @@ def render():
         f = fit_font(d, lab, "sans_b", 8, cell_w - 8)
         centered(d, cx, y + 26, lab, f, (190, 205, 230))
         if i:
-            d.line([x0 + i * cell_w, y + 4, x0 + i * cell_w, y + 34], fill=(70, 90, 130), width=1)
-    y += 43
+            d.line([x0 + i * cell_w, y + 4, x0 + i * cell_w, y + 32], fill=(70, 90, 130), width=1)
+    y += 39
 
     # ---- leads
     gap = 12
     col_w = (CW - 2 * gap) / 3
     lead_top = y
-    art_h = 90
+    art_h = 84
     for i, s in enumerate(LEADS):
         cx = x0 + i * (col_w + gap)
         art_panel(img, cx, lead_top, col_w, art_h, s["art"])
@@ -657,20 +668,20 @@ def render():
         yy += 19
         hl = wrap(d, s["head"], font("serif_b", 16.5), col_w)
         yy = draw_lines(d, cx, yy, hl, font("serif_b", 16.5), INK, 19, max_lines=2)
-        yy += 1
-        bl = wrap(d, s["body"], font("sans", 9.8), col_w)
-        yy = draw_lines(d, cx, yy, bl, font("sans", 9.8), (44, 40, 32), 12, max_lines=6)
+        yy += 2
+        bl = wrap(d, s["body"], font("serif", 9.3), col_w)
+        yy = draw_lines(d, cx, yy, bl, font("serif", 9.3), (44, 40, 32), 11.5, max_lines=6)
         yy += 2
         d.text((cx, yy), s["src"], font=fit_font(d, s["src"], "sans_i", 7.8, col_w), fill=INK_SOFT)
-    y = lead_top + art_h + 5 + 19 + 38 + 1 + 72 + 2 + 11 + 7
+    y = lead_top + art_h + 5 + 19 + 38 + 2 + 69 + 2 + 11 + 2
 
     # ---- mediums (2 rows x 5)
     mgap = 10
     mw = (CW - 4 * mgap) / 5
-    mart_h = 40
-    row_h = mart_h + 4 + 16 + 23 + 1 + 44 + 1 + 9
+    mart_h = 36
+    row_h = mart_h + 4 + 16 + 23 + 2 + 43 + 2 + 9
     for r in range(2):
-        ry = y + r * (row_h + 4)
+        ry = y + r * (row_h + 2)
         for c in range(5):
             s = MEDIUMS[r * 5 + c]
             cx = x0 + c * (mw + mgap)
@@ -679,28 +690,28 @@ def render():
             yy = ry + mart_h + 4
             chip_row(d, cx, yy, s["n"], s["region"], s["badge"], mw)
             yy += 17
-            hl = wrap(d, s["head"], font("sans_b", 10), mw)
-            yy = draw_lines(d, cx, yy, hl, font("sans_b", 10), INK, 11.5, max_lines=2)
-            bl = wrap(d, s["body"], font("sans", 7.2), mw)
-            yy = draw_lines(d, cx, yy + 1, bl, font("sans", 7.2), (52, 48, 40), 8.8, max_lines=5)
-            d.text((cx, yy + 1), s["src"], font=fit_font(d, s["src"], "sans_i", 6.8, mw), fill=INK_SOFT)
-    y = y + 2 * (row_h + 4)
+            hl = wrap(d, s["head"], font("serif_b", 10), mw)
+            yy = draw_lines(d, cx, yy, hl, font("serif_b", 10), INK, 11.5, max_lines=2)
+            bl = wrap(d, s["body"], font("serif", 6.8), mw)
+            yy = draw_lines(d, cx, yy + 2, bl, font("serif", 6.8), (52, 48, 40), 8.6, max_lines=5)
+            d.text((cx, yy + 2), s["src"], font=fit_font(d, s["src"], "sans_i", 6.8, mw), fill=INK_SOFT)
+    y = y + 2 * (row_h + 2)
 
     # ---- bottom: map + date check (left), briefs in 3 columns (right)
     d.line([x0, y, x1, y], fill=INK, width=2)
-    y += 5
-    map_w, map_h = 400, 154
+    y += 3
+    map_w, map_h = 372, 154
     draw_map(d, x0, y, map_w, map_h)
     # date check box under map
     dy = y + map_h + 6
-    d.rectangle([x0, dy, x0 + map_w, dy + 62], fill=PAPER_D, outline=RULE, width=1)
-    d.text((x0 + 8, dy + 4), "DATE CHECK", font=font("sans_b", 9.5), fill=NAVY_D)
+    d.rectangle([x0, dy, x0 + map_w, dy + 66], fill=(253, 253, 252), outline=RULE, width=1)
+    d.text((x0 + 8, dy + 5), "DATE CHECK", font=font("sans_b", 9.5), fill=(0, 0, 0))
     dc = ("All 38 stories dated Thu 26 Nov 2026: happened or first reported 26 Nov, or "
           "announced 25 Nov with a confirmed 26 Nov development (US tariffs, Cairo, "
           "SpaceX, king tides, Bangladesh). 20 pure-25-Nov stories from the earlier "
           "image were removed. One-sided claims marked CLAIM; none UNVERIFIED.")
-    dl = wrap(d, dc, font("sans", 8), map_w - 16)
-    draw_lines(d, x0 + 8, dy + 18, dl, font("sans", 8), INK, 10, max_lines=4)
+    dl = wrap(d, dc, font("sans", 8.5), map_w - 16)
+    draw_lines(d, x0 + 8, dy + 20, dl, font("sans", 8.5), (0, 0, 0), 10.5, max_lines=4)
 
     # briefs
     bx0 = x0 + map_w + 14
@@ -711,21 +722,21 @@ def render():
     brief_end = y
     for ci, chunk in enumerate(chunks):
         cx = bx0 + ci * (bcol_w + 10)
-        yy = y + 16
+        yy = y + 15
         for n, region, txt in chunk:
             d.ellipse([cx, yy + 2, cx + 6.5, yy + 8.5], fill=REGION_COLORS[region])
             fnum = font("sans_b", 8)
             d.text((cx + 9, yy), f"{n}.", font=fnum, fill=INK)
             tx = cx + 9 + text_w(d, f"{n}. ", fnum)
-            lines = wrap(d, txt, font("sans", 7.6), bcol_w - (tx - cx))
-            yy = draw_lines(d, tx, yy, lines, font("sans", 7.6), (44, 40, 32), 8.5)
-            yy += 1.0
+            lines = wrap(d, txt, font("sans", 8.6), bcol_w - (tx - cx) - 3)
+            yy = draw_lines(d, tx, yy, lines, font("sans", 8.6), (44, 40, 32), 9.8)
+            yy += 2.8
         brief_end = max(brief_end, yy)
-    y = max(dy + 62, brief_end) + 5
+    y = max(dy + 66, brief_end) + 1
 
     # ---- footer
     d.line([x0, y, x1, y], fill=INK, width=2)
-    y += 5
+    y += 3
     d.text((x0, y + 2), "HOW SURE ARE WE?", font=font("sans_b", 9), fill=INK)
     lx = x0 + 108
     legend = [("CONFIRMED", "2+ outlets / official record"), ("OFFICIAL", "on the record"),
@@ -735,7 +746,7 @@ def render():
         lx += w_ + 4
         d.text((lx, y + 2), desc, font=font("sans", 8.5), fill=INK_SOFT)
         lx += text_w(d, desc, font("sans", 8.5)) + 14
-    y += 18
+    y += 14
     foot = ("THE WORLD LEDGER — THURSDAY 26 NOVEMBER 2026 · 38 stories, 8 regions · "
             "pins 1–38 mark every story · sources: Reuters, AP, BBC, AFP, Al Jazeera & official records · "
             "one page · one day · verified")
